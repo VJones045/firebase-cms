@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "ramenMenu": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "ramenReviews": {
+      ".read": true,
+      "$reviewId": {
+        ".write": "(auth != null && data.exists() && !newData.exists()) || (auth == null && !data.exists() && newData.child('id').val() == $reviewId && newData.child('reviewer_name').isString() && newData.child('reviewer_name').val().length > 0 && newData.child('reviewer_name').val().length <= 120 && newData.child('reviewer_content').isString() && newData.child('reviewer_content').val().length > 0 && newData.child('reviewer_content').val().length <= 3000 && newData.child('reviewer_rating').isNumber() && newData.child('reviewer_rating').val() % 1 == 0 && newData.child('reviewer_rating').val() >= 1 && newData.child('reviewer_rating').val() <= 5 && newData.child('ramen_menu_id').isString() && root.child('ramenMenu').child(newData.child('ramen_menu_id').val()).exists() && newData.child('image').val() == '' && newData.child('createdAt').isNumber() && newData.child('updatedAt').isNumber())"
+      }
+    },
+    "ramenReviewComments": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

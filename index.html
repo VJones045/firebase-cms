@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a7b58b">
+    <title>Noodlez Factory — Ramen menu and reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="public-screen" class="public-screen">
+      <header class="public-header">
+        <a class="brand" href="#" aria-label="Noodlez Factory home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NOODLEZ<br>FACTORY</span>
+        </a>
+        <nav class="public-nav" aria-label="Public navigation">
+          <a href="#public-menu">Dishes</a>
+          <a href="#public-reviews">Reviews</a>
+          <button id="admin-login-button" class="button button-outline button-small" type="button">Admin sign in</button>
+        </nav>
+      </header>
+
+      <section class="public-hero">
+        <div class="public-hero-copy">
+          <p class="eyebrow">SLURP · SIP · REPEAT</p>
+          <h1>Discover<br>fresh flavours</h1>
+          <p>Find your next favourite bowl, then tell us what you think.</p>
+          <a class="button button-dark" href="#public-menu">Explore the menu <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="public-hero-art" aria-hidden="true">
+          <span class="public-hero-spark">✳</span>
+          <span class="public-hero-bowl">🍜</span>
+        </div>
+      </section>
+
+      <div class="public-content">
+        <section id="public-menu" class="public-section">
+          <div class="public-section-heading">
+            <div><p class="eyebrow">MADE FRESH FOR YOU</p><h2>Our ramen dishes</h2></div>
+          </div>
+          <div id="public-menu-list" class="public-menu-grid"></div>
+        </section>
+
+        <section id="public-reviews" class="public-section public-reviews-section">
+          <div class="public-section-heading">
+            <div><p class="eyebrow">FROM THE COMMUNITY</p><h2>Ramen reviews</h2></div>
+            <button id="public-review-launch" class="button button-dark" type="button" disabled>Write a review <span aria-hidden="true">＋</span></button>
+          </div>
+          <div id="public-review-list" class="public-review-grid"></div>
+        </section>
+        <p id="public-message" class="public-message" role="status" aria-live="polite"></p>
+      </div>
+      <footer class="public-footer">
+        <strong>NOODLEZ FACTORY</strong>
+        <span>Made for noodle lovers.</span>
+      </footer>
+    </div>
+
+    <main id="login-screen" class="login-screen" hidden>
+      <section class="login-card" aria-labelledby="login-title">
+        <a class="brand brand-login" href="#" aria-label="Noodlez Factory home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NOODLEZ<br>FACTORY</span>
+        </a>
+        <p class="eyebrow">THE REVIEW KITCHEN</p>
+        <h1 id="login-title">Welcome back, chef.</h1>
+        <p class="muted">Sign in to manage community reviews and the ramen menu.</p>
+        <form id="login-form" class="form-stack">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-dark button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p id="login-message" class="form-message" role="alert"></p>
+        </form>
+        <button id="back-to-public-button" class="button button-outline button-wide" type="button">← Back to the menu</button>
+        <p class="login-footnote">Need access? Ask your Firebase project admin to create an account.</p>
+      </section>
+      <aside class="login-art" aria-label="Noodlez Factory">
+        <div class="art-sun" aria-hidden="true"></div>
+        <div class="art-copy">
+          <span class="eyebrow">SLURP • SIP • REPEAT</span>
+          <p>Good ramen.<br><em>Good stories.</em></p>
+        </div>
+        <div class="noodle-bowl" aria-hidden="true">
+          <span class="bowl-noodle noodle-one"></span><span class="bowl-noodle noodle-two"></span>
+          <span class="bowl-egg"></span><span class="bowl-herb"></span>
+        </div>
+        <span class="art-note">NOODLES<br>WITH A<br>POINT OF VIEW</span>
+      </aside>
+    </main>
+
+    <div id="app-screen" class="app-screen" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Noodlez Factory">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NOODLEZ<br>FACTORY</span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" data-view="overview" type="button"><span aria-hidden="true">◫</span> Overview</button>
+          <button class="nav-link" data-view="reviews" type="button"><span aria-hidden="true">◉</span> Ramen reviews</button>
+          <button class="nav-link" data-view="menu" type="button"><span aria-hidden="true">✳</span> Ramen menu</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-sticker" aria-hidden="true">SLURP<br>HAPPY!</div>
+          <p class="sidebar-note">MADE WITH<br>A LITTLE EXTRA UMAMI</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div class="mobile-brand brand">
+            <span class="brand-mark" aria-hidden="true">N</span><span>NOODLEZ FACTORY</span>
+          </div>
+          <p class="topbar-greeting">Your little corner of the ramen world <span aria-hidden="true">✳</span></p>
+          <div class="account">
+            <span id="account-email" class="account-email"></span>
+            <button id="signout-button" class="button button-outline button-small" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section id="overview-view" class="view-panel">
+            <div class="page-heading heading-splash">
+              <div>
+                <p class="eyebrow">YOUR DASHBOARD</p>
+                <h1>Hey, chef<span class="heading-dot">.</span></h1>
+                <p class="muted">Everything simmering in one place.</p>
+              </div>
+              <div class="heading-doodle" aria-hidden="true">いただきます!</div>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card stat-cream">
+                <span class="stat-icon" aria-hidden="true">🍜</span>
+              <p class="stat-label">RAMEN REVIEWS</p>
+              <p id="review-count" class="stat-value">—</p>
+              <span class="stat-foot">from your community</span>
+              </article>
+              <article class="stat-card stat-yellow">
+                <span class="stat-icon" aria-hidden="true">✳</span>
+              <p class="stat-label">RAMEN MENU ITEMS</p>
+              <p id="menu-count" class="stat-value">—</p>
+              <span class="stat-foot">bowls on the menu</span>
+              </article>
+            </div>
+            <div class="section-heading">
+              <div><p class="eyebrow">FRESH FROM THE POT</p><h2>Recent reviews</h2></div>
+            <button class="text-button" data-view="reviews" type="button">See all reviews <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="recent-reviews" class="review-grid"></div>
+          </section>
+
+          <section id="reviews-view" class="view-panel" hidden>
+            <div class="page-heading">
+            <div><p class="eyebrow">YOUR COMMUNITY</p><h1>Ramen reviews<span class="heading-dot">.</span></h1><p class="muted">The people, photos, and stories behind every bowl. Add a comment to join the conversation.</p></div>
+            </div>
+            <div id="review-list" class="review-groups"></div>
+          </section>
+
+          <section id="menu-view" class="view-panel" hidden>
+            <div class="page-heading">
+            <div><p class="eyebrow">ON THE MENU</p><h1>Ramen menu<span class="heading-dot">.</span></h1><p class="muted">Manage bowls, prices, ratings, and reviewer counts.</p></div>
+            <button id="add-menu-button" class="button button-dark" type="button"><span aria-hidden="true">＋</span> Add menu item</button>
+            </div>
+            <div id="menu-list" class="review-grid"></div>
+          </section>
+          <p id="app-message" class="app-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="public-review-dialog" class="edit-dialog">
+      <form id="public-review-form" class="dialog-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">A NEW BOWL, A NEW STORY</p><h2>Write a review</h2></div>
+          <button class="icon-button" data-close-dialog type="button" aria-label="Close">×</button>
+        </div>
+        <label for="public-review-menu">Ramen dish</label>
+        <select id="public-review-menu" name="ramen_menu_id" required></select>
+        <label for="public-reviewer-name">Your name</label>
+        <input id="public-reviewer-name" name="reviewer_name" maxlength="120" required>
+        <label for="public-review-content">Your review</label>
+        <textarea id="public-review-content" name="reviewer_content" rows="5" maxlength="3000" required></textarea>
+        <fieldset class="star-rating-fieldset">
+          <legend>Star rating</legend>
+          <div class="star-rating-input">
+            <input id="public-review-rating-5" name="reviewer_rating" type="radio" value="5" required>
+            <label for="public-review-rating-5" aria-label="5 stars">★</label>
+            <input id="public-review-rating-4" name="reviewer_rating" type="radio" value="4">
+            <label for="public-review-rating-4" aria-label="4 stars">★</label>
+            <input id="public-review-rating-3" name="reviewer_rating" type="radio" value="3">
+            <label for="public-review-rating-3" aria-label="3 stars">★</label>
+            <input id="public-review-rating-2" name="reviewer_rating" type="radio" value="2">
+            <label for="public-review-rating-2" aria-label="2 stars">★</label>
+            <input id="public-review-rating-1" name="reviewer_rating" type="radio" value="1">
+            <label for="public-review-rating-1" aria-label="1 star">★</label>
+          </div>
+        </fieldset>
+        <div class="dialog-actions">
+          <button class="button button-outline" data-close-dialog type="button">Cancel</button>
+          <button class="button button-dark" type="submit">Post review <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="public-review-message" class="form-message" role="alert"></p>
+      </form>
+    </dialog>
+
+    <dialog id="menu-dialog" class="edit-dialog">
+      <form id="menu-form" class="dialog-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">A BOWL FOR THE MENU</p><h2 id="menu-dialog-title">Add menu item</h2></div>
+          <button class="icon-button" data-close-dialog type="button" aria-label="Close">×</button>
+        </div>
+        <label for="menu-name">Ramen name</label>
+        <input id="menu-name" name="name" maxlength="120" required>
+        <label for="menu-rating">Average rating <span class="label-optional">calculated from reviews</span></label>
+        <input id="menu-rating" name="rating" type="number" min="0" max="5" step="0.1" value="0" readonly>
+        <label for="menu-reviewer-number">Current reviewer number <span class="label-optional">total reviews</span></label>
+        <input id="menu-reviewer-number" name="current_reviewer_number" type="number" min="0" step="1" value="0" readonly>
+        <label for="menu-price">Price</label>
+        <input id="menu-price" name="price" type="number" min="0" step="0.01" required>
+        <label for="menu-image">Menu image <span class="label-optional">JPG, PNG, GIF or WebP · max 5 MB</span></label>
+        <input id="menu-image" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+        <p id="menu-current-image" class="current-image" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-outline" data-close-dialog type="button">Cancel</button>
+          <button class="button button-dark" type="submit">Save menu item <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="menu-form-message" class="form-message" role="alert"></p>
+      </form>
+    </dialog>
+  </body>
+</html>
